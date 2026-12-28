@@ -1,0 +1,19 @@
+{
+  "kitCommit": "66fa2db525945187dfb387bc5df5552ac17c0bf1",
+  "noble": "0.8.0",
+  "files": {
+    "vendor/kit.mjs": "b5c7b6fa27aada2ac90106e5245dea5a4744ad329c3927a5dfbb985e70040c9f",
+    "vendor/ml-dsa.mjs": "6d252450f570a1fe8cde19b0d4f2ca5f379870e284ebe7c945efb1a99a85d9b5",
+    "vendor/kit.LICENSE": "16c36926902b026de1c5bdea8790d0b6cc1292e1995b181a39fd9b5683bd10ce",
+    "vendor/hashes-1.LICENSE": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+    "vendor/post-quantum.LICENSE": "0dea4b70b40ca57e3cfe30186e3dbd245147fe4d83ac566e92e70203aac59034",
+    "vendor/hashes.LICENSE": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+    "vendor/curves.LICENSE": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+    "vendor/plex.LICENSE": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d",
+    "web/plex-400.woff2": "8e78b2a9c6e08d97f5a6b1a8a3d1fd6859ee314e52eb23e5097e108e41128dbc",
+    "web/plex-500.woff2": "4ae77c15808b998b83d3927645b467fd8e6da04a11394f33477a37dac67a99fd",
+    "web/plex-600.woff2": "a69cf55c9b6637361becbfb6b8815deb7252b7a06a5f10cb8bb73a509a68f0d2",
+    "web/plex-700.woff2": "5b13e036a50426cf7c070a37451d717337b3d80b7247065113819762550e2e12",
+    "vendor/browser.js": "f8aca7ec8dfe8ce426c514793de80c18c1441ca64f69e20801dfb1c4fa8002fd"
+  }
+}
