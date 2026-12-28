@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: browser verification also checks the recorded bytes offline
+ok 1 - browser verification also checks the recorded bytes offline
+  ---
+  duration_ms: 18.9672
+  type: 'test'
+  ...
+# Subtest: bundled dependencies match the release manifest
+ok 2 - bundled dependencies match the release manifest
+  ---
+  duration_ms: 2.1852
+  type: 'test'
+  ...
+# Subtest: Edgenet requires literal opt-in before filesystem or network access
+ok 3 - Edgenet requires literal opt-in before filesystem or network access
+  ---
+  duration_ms: 3.6408
+  type: 'test'
+  ...
+# Subtest: Edgenet refuses wrong published genesis without invoking RPC
+ok 4 - Edgenet refuses wrong published genesis without invoking RPC
+  ---
+  duration_ms: 17.692
+  type: 'test'
+  ...
+# Subtest: Edgenet refuses empty validator list without invoking RPC
+ok 5 - Edgenet refuses empty validator list without invoking RPC
+  ---
+  duration_ms: 2.6054
+  type: 'test'
+  ...
+# Subtest: Edgenet refuses unknown validator revision without invoking RPC
+ok 6 - Edgenet refuses unknown validator revision without invoking RPC
+  ---
+  duration_ms: 1.8666
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on inconsistent RPC genesis before requesting funds
+ok 7 - Edgenet stops on inconsistent RPC genesis before requesting funds
+  ---
+  duration_ms: 2.1071
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on mismatched response ID before requesting funds
+ok 8 - Edgenet stops on mismatched response ID before requesting funds
+  ---
+  duration_ms: 1.7477
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on RPC failure before requesting funds
+ok 9 - Edgenet stops on RPC failure before requesting funds
+  ---
+  duration_ms: 1.6428
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on missing RPC result before requesting funds
+ok 10 - Edgenet stops on missing RPC result before requesting funds
+  ---
+  duration_ms: 1.7748
+  type: 'test'
+  ...
+# Subtest: Edgenet stops if the published test grant cannot cover rent
+ok 11 - Edgenet stops if the published test grant cannot cover rent
+  ---
+  duration_ms: 2.4088
+  type: 'test'
+  ...
+# Subtest: size estimator counts the sponsor, scheme byte and canonical bump
+ok 12 - size estimator counts the sponsor, scheme byte and canonical bump
+  ---
+  duration_ms: 0.8413
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 238, shared false
+ok 13 - real signatures agree with plan for payloads 240 and 238, shared false
+  ---
+  duration_ms: 36.6444
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 239, shared false
+ok 14 - real signatures agree with plan for payloads 240 and 239, shared false
+  ---
+  duration_ms: 6.9794
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 240, shared false
+ok 15 - real signatures agree with plan for payloads 240 and 240, shared false
+  ---
+  duration_ms: 9.1825
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 240, shared true
+ok 16 - real signatures agree with plan for payloads 240 and 240, shared true
+  ---
+  duration_ms: 6.4814
+  type: 'test'
+  ...
+# Subtest: planner ignores unused signers and deduplicates the payer by address
+ok 17 - planner ignores unused signers and deduplicates the payer by address
+  ---
+  duration_ms: 1.0831
+  type: 'test'
+  ...
+# Subtest: missing, unknown, duplicate conflicting and mismatched scheme information fails
+ok 18 - missing, unknown, duplicate conflicting and mismatched scheme information fails
+  ---
+  duration_ms: 0.7816
+  type: 'test'
+  ...
+# Subtest: planner rejects a single instruction that cannot fit
+ok 19 - planner rejects a single instruction that cannot fit
+  ---
+  duration_ms: 0.8976
+  type: 'test'
+  ...
+# Subtest: archived transfer matches the recorded Edgenet slot, wire digest and exact settlement
+ok 20 - archived transfer matches the recorded Edgenet slot, wire digest and exact settlement
+  ---
+  duration_ms: 19.5558
+  type: 'test'
+  ...
+# Subtest: modified copies of every receipt stage fail locally before any readback
+ok 21 - modified copies of every receipt stage fail locally before any readback
+  ---
+  duration_ms: 106.53
+  type: 'test'
+  ...
+# Subtest: mocked readback requests only pinned genesis and finalized history with v2 support
+ok 22 - mocked readback requests only pinned genesis and finalized history with v2 support
+  ---
+  duration_ms: 25.912
+  type: 'test'
+  ...
+# Subtest: a native asynchronous wallet signs the exact sponsor-approved transfer across JSON boundaries
+ok 23 - a native asynchronous wallet signs the exact sponsor-approved transfer across JSON boundaries
+  ---
+  duration_ms: 37.8233
+  type: 'test'
+  ...
+# Subtest: a connected wallet copies the provider key and returns independent public bytes
+ok 24 - a connected wallet copies the provider key and returns independent public bytes
+  ---
+  duration_ms: 2.3575
+  type: 'test'
+  ...
+# Subtest: test wallet refuses further signing after destruction, previous signatures stay verifiable
+ok 25 - test wallet refuses further signing after destruction, previous signatures stay verifiable
+  ---
+  duration_ms: 22.5505
+  type: 'test'
+  ...
+# Subtest: single transfer validates distinct accounts, blockhash and exact unsigned quantities
+ok 26 - single transfer validates distinct accounts, blockhash and exact unsigned quantities
+  ---
+  duration_ms: 8.6859
+  type: 'test'
+  ...
+# Subtest: inconsistent requests are rejected before invoking the external provider
+ok 27 - inconsistent requests are rejected before invoking the external provider
+  ---
+  duration_ms: 15.6987
+  type: 'test'
+  ...
+# Subtest: wallet cancellation, wrong response type, wrong size and wrong signing context fail closed
+ok 28 - wallet cancellation, wrong response type, wrong size and wrong signing context fail closed
+  ---
+  duration_ms: 19.5825
+  type: 'test'
+  ...
+# Subtest: completed packet validation checks identity, metadata and both signatures
+ok 29 - completed packet validation checks identity, metadata and both signatures
+  ---
+  duration_ms: 16.6467
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 263.709
