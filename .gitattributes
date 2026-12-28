@@ -1,0 +1,6 @@
+# Preserve fixture bytes and the hashes recorded in SHA256SUMS across platforms.
+* -text
+*.png binary
+*.woff2 binary
+dashboard.html linguist-generated=true
+vendor/* linguist-vendored=true

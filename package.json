@@ -1,0 +1,37 @@
+{
+  "name": "orethium-solana-wallet-compatibility",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ripon250/orethium-solana-pq-wallet-toolkit.git"
+  },
+  "description": "Experimental Solana v2 compatibility harness for sponsored ML-DSA-44 wallets",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.8"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./edgenet": "./src/edgenet.mjs"
+  },
+  "bin": {
+    "orethium": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/cli.mjs demo",
+    "bench": "node src/cli.mjs bench",
+    "verify": "node src/cli.mjs verify",
+    "start": "node scripts/serve.mjs",
+    "interop": "node interop/check.mjs",
+    "rebuild": "node scripts/vendor.mjs",
+    "report": "node scripts/report.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@noble/post-quantum": "0.8.0",
+    "esbuild": "0.28.2"
+  }
+}
