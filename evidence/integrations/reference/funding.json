@@ -1,0 +1,38 @@
+{
+  "ids": [
+    "3qNv7KVT7t5iWJ2Esw66YG886MCZTRhZTtuESje9EUhgUZnM6s7PwEvNXDqEjZFDMyDuwZFAJ3U7hWcpSqS8o2mo",
+    "XAgiu6tqyUPaAsgSrkM29h2fLisz4is5QuUor1mRF18UydfNrMS4gNLQECU4pEz33DCZFgqfe4oJ3UdZt8aMZQ7"
+  ],
+  "addresses": [
+    "H6Jz9tcyYNQLmySDNt4t7pHesHRUCBpA6ZJ2k4cFKKdB",
+    "Hyk5XYTk8c7e7d2qtvBtr7khgveeBxNcxSzJUm2AjSxb",
+    "9UTwsu9q59bWpvJEsmST1JFDBzQtumoGRCyWKduVTqP1"
+  ],
+  "grant": 10000000,
+  "finality": {
+    "context": {
+      "apiVersion": "5.0.0-alpha.2",
+      "slot": 2031673
+    },
+    "value": [
+      {
+        "confirmationStatus": "finalized",
+        "confirmations": null,
+        "err": null,
+        "slot": 2031671,
+        "status": {
+          "Ok": null
+        }
+      },
+      {
+        "confirmationStatus": "finalized",
+        "confirmations": null,
+        "err": null,
+        "slot": 2031673,
+        "status": {
+          "Ok": null
+        }
+      }
+    ]
+  }
+}
