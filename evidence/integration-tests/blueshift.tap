@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: Blueshift signs an Orethium transfer verified by Noble and Node
+ok 1 - Blueshift signs an Orethium transfer verified by Noble and Node
+  ---
+  duration_ms: 55.6128
+  type: 'test'
+  ...
+# Subtest: Reject wrong context
+ok 2 - Reject wrong context
+  ---
+  duration_ms: 34.2425
+  type: 'test'
+  ...
+# Subtest: Reject wrong sender
+ok 3 - Reject wrong sender
+  ---
+  duration_ms: 30.7307
+  type: 'test'
+  ...
+# Subtest: Reject wrong version
+ok 4 - Reject wrong version
+  ---
+  duration_ms: 29.8222
+  type: 'test'
+  ...
+# Subtest: Reject wrong program
+ok 5 - Reject wrong program
+  ---
+  duration_ms: 29.0575
+  type: 'test'
+  ...
+# Subtest: Reject unexpected compute budget
+ok 6 - Reject unexpected compute budget
+  ---
+  duration_ms: 28.7606
+  type: 'test'
+  ...
+# Subtest: Reject unexpected account count
+ok 7 - Reject unexpected account count
+  ---
+  duration_ms: 28.2507
+  type: 'test'
+  ...
+# Subtest: Reject amount over ceiling
+ok 8 - Reject amount over ceiling
+  ---
+  duration_ms: 28.1288
+  type: 'test'
+  ...
+# Subtest: Reject zero amount
+ok 9 - Reject zero amount
+  ---
+  duration_ms: 27.5917
+  type: 'test'
+  ...
+# Subtest: Reject truncated message
+ok 10 - Reject truncated message
+  ---
+  duration_ms: 31.5516
+  type: 'test'
+  ...
+# Subtest: Reject invalid hex
+ok 11 - Reject invalid hex
+  ---
+  duration_ms: 28.103
+  type: 'test'
+  ...
+# Subtest: Reject unknown input field
+ok 12 - Reject unknown input field
+  ---
+  duration_ms: 27.3903
+  type: 'test'
+  ...
+# Subtest: Reject duplicate context
+ok 13 - Reject duplicate context
+  ---
+  duration_ms: 29.2532
+  type: 'test'
+  ...
+# Subtest: Reject oversized input
+ok 14 - Reject oversized input
+  ---
+  duration_ms: 33.5626
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 445.7526

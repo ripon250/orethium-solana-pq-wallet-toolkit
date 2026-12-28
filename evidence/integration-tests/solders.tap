@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: solders pays a single sponsored transfer and refuses reuse
+ok 1 - solders pays a single sponsored transfer and refuses reuse
+  ---
+  duration_ms: 177.7429
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed version
+ok 2 - solders independently refuses changed version
+  ---
+  duration_ms: 141.4384
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed header
+ok 3 - solders independently refuses changed header
+  ---
+  duration_ms: 138.6136
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed blockhash
+ok 4 - solders independently refuses changed blockhash
+  ---
+  duration_ms: 140.4112
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed payer
+ok 5 - solders independently refuses changed payer
+  ---
+  duration_ms: 141.0438
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed sender
+ok 6 - solders independently refuses changed sender
+  ---
+  duration_ms: 145.609
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed recipient
+ok 7 - solders independently refuses changed recipient
+  ---
+  duration_ms: 134.9161
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed program
+ok 8 - solders independently refuses changed program
+  ---
+  duration_ms: 134.3366
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed config
+ok 9 - solders independently refuses changed config
+  ---
+  duration_ms: 133.0277
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed instruction
+ok 10 - solders independently refuses changed instruction
+  ---
+  duration_ms: 136.0915
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed accounts
+ok 11 - solders independently refuses changed accounts
+  ---
+  duration_ms: 134.2114
+  type: 'test'
+  ...
+# Subtest: solders independently refuses changed amount
+ok 12 - solders independently refuses changed amount
+  ---
+  duration_ms: 133.2023
+  type: 'test'
+  ...
+# Subtest: a closed sponsor refuses requests
+ok 13 - a closed sponsor refuses requests
+  ---
+  duration_ms: 134.3587
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1907.241

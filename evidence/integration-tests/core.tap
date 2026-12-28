@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: browser verification also checks the recorded bytes offline
+ok 1 - browser verification also checks the recorded bytes offline
+  ---
+  duration_ms: 21.4054
+  type: 'test'
+  ...
+# Subtest: bundled dependencies match the release manifest
+ok 2 - bundled dependencies match the release manifest
+  ---
+  duration_ms: 2.298
+  type: 'test'
+  ...
+# Subtest: Edgenet requires literal opt-in before filesystem or network access
+ok 3 - Edgenet requires literal opt-in before filesystem or network access
+  ---
+  duration_ms: 3.6429
+  type: 'test'
+  ...
+# Subtest: Edgenet refuses wrong published genesis without invoking RPC
+ok 4 - Edgenet refuses wrong published genesis without invoking RPC
+  ---
+  duration_ms: 20.6856
+  type: 'test'
+  ...
+# Subtest: Edgenet refuses empty validator list without invoking RPC
+ok 5 - Edgenet refuses empty validator list without invoking RPC
+  ---
+  duration_ms: 2.3527
+  type: 'test'
+  ...
+# Subtest: Edgenet refuses unknown validator revision without invoking RPC
+ok 6 - Edgenet refuses unknown validator revision without invoking RPC
+  ---
+  duration_ms: 2.2811
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on inconsistent RPC genesis before requesting funds
+ok 7 - Edgenet stops on inconsistent RPC genesis before requesting funds
+  ---
+  duration_ms: 3.0105
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on mismatched response ID before requesting funds
+ok 8 - Edgenet stops on mismatched response ID before requesting funds
+  ---
+  duration_ms: 2.6196
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on RPC failure before requesting funds
+ok 9 - Edgenet stops on RPC failure before requesting funds
+  ---
+  duration_ms: 2.3067
+  type: 'test'
+  ...
+# Subtest: Edgenet stops on missing RPC result before requesting funds
+ok 10 - Edgenet stops on missing RPC result before requesting funds
+  ---
+  duration_ms: 3.1602
+  type: 'test'
+  ...
+# Subtest: Edgenet stops if the published test grant cannot cover rent
+ok 11 - Edgenet stops if the published test grant cannot cover rent
+  ---
+  duration_ms: 2.6685
+  type: 'test'
+  ...
+# Subtest: offline report embeds the six exact signed transfers and one integrity-pinned verifier
+ok 12 - offline report embeds the six exact signed transfers and one integrity-pinned verifier
+  ---
+  duration_ms: 63.9924
+  type: 'test'
+  ...
+# Subtest: standalone report embeds all four local font weights and keeps copyable receipt data case-sensitive
+ok 13 - standalone report embeds all four local font weights and keeps copyable receipt data case-sensitive
+  ---
+  duration_ms: 1.0593
+  type: 'test'
+  ...
+# Subtest: curbline receipt verifies offline, including both signatures, sponsor continuity and execution
+ok 14 - curbline receipt verifies offline, including both signatures, sponsor continuity and execution
+  ---
+  duration_ms: 70.0745
+  type: 'test'
+  ...
+# Subtest: pq402 receipt verifies offline, including both signatures, sponsor continuity and execution
+ok 15 - pq402 receipt verifies offline, including both signatures, sponsor continuity and execution
+  ---
+  duration_ms: 17.6341
+  type: 'test'
+  ...
+# Subtest: web3 receipt verifies offline, including both signatures, sponsor continuity and execution
+ok 16 - web3 receipt verifies offline, including both signatures, sponsor continuity and execution
+  ---
+  duration_ms: 12.8497
+  type: 'test'
+  ...
+# Subtest: blueshift receipt verifies offline, including both signatures, sponsor continuity and execution
+ok 17 - blueshift receipt verifies offline, including both signatures, sponsor continuity and execution
+  ---
+  duration_ms: 10.517
+  type: 'test'
+  ...
+# Subtest: dual receipt verifies offline, including both signatures, sponsor continuity and execution
+ok 18 - dual receipt verifies offline, including both signatures, sponsor continuity and execution
+  ---
+  duration_ms: 13.6516
+  type: 'test'
+  ...
+# Subtest: reference receipt verifies offline, including both signatures, sponsor continuity and execution
+ok 19 - reference receipt verifies offline, including both signatures, sponsor continuity and execution
+  ---
+  duration_ms: 12.0037
+  type: 'test'
+  ...
+# Subtest: six receipts have distinct transaction IDs, test accounts and funding IDs
+ok 20 - six receipts have distinct transaction IDs, test accounts and funding IDs
+  ---
+  duration_ms: 1.1515
+  type: 'test'
+  ...
+# Subtest: unknown profile is rejected before network or disk access
+ok 21 - unknown profile is rejected before network or disk access
+  ---
+  duration_ms: 0.5834
+  type: 'test'
+  ...
+# Subtest: dual handoff rejects occupied slot, altered context, wrong key, sponsor or wire length
+ok 22 - dual handoff rejects occupied slot, altered context, wrong key, sponsor or wire length
+  ---
+  duration_ms: 42.7744
+  type: 'test'
+  ...
+# Subtest: handing a changed request to an adapter fails before the signature callback
+ok 23 - handing a changed request to an adapter fails before the signature callback
+  ---
+  duration_ms: 3.6393
+  type: 'test'
+  ...
+# Subtest: dual signer continuity includes the advertised message lifetime and packet type
+ok 24 - dual signer continuity includes the advertised message lifetime and packet type
+  ---
+  duration_ms: 6.9265
+  type: 'test'
+  ...
+# Subtest: fresh Curbline and PQ402 keys sign the same Kit callback contract once each
+ok 25 - fresh Curbline and PQ402 keys sign the same Kit callback contract once each
+  ---
+  duration_ms: 35.0394
+  type: 'test'
+  ...
+# Subtest: fresh native PQ402 attach preserves the entire Curbline fee signature and sender key
+ok 26 - fresh native PQ402 attach preserves the entire Curbline fee signature and sender key
+  ---
+  duration_ms: 16.6083
+  type: 'test'
+  ...
+# Subtest: size estimator counts the sponsor, scheme byte and canonical bump
+ok 27 - size estimator counts the sponsor, scheme byte and canonical bump
+  ---
+  duration_ms: 1.2589
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 238, shared false
+ok 28 - real signatures agree with plan for payloads 240 and 238, shared false
+  ---
+  duration_ms: 47.6543
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 239, shared false
+ok 29 - real signatures agree with plan for payloads 240 and 239, shared false
+  ---
+  duration_ms: 14.2128
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 240, shared false
+ok 30 - real signatures agree with plan for payloads 240 and 240, shared false
+  ---
+  duration_ms: 9.1107
+  type: 'test'
+  ...
+# Subtest: real signatures agree with plan for payloads 240 and 240, shared true
+ok 31 - real signatures agree with plan for payloads 240 and 240, shared true
+  ---
+  duration_ms: 5.2746
+  type: 'test'
+  ...
+# Subtest: planner ignores unused signers and deduplicates the payer by address
+ok 32 - planner ignores unused signers and deduplicates the payer by address
+  ---
+  duration_ms: 1.7039
+  type: 'test'
+  ...
+# Subtest: missing, unknown, duplicate conflicting and mismatched scheme information fails
+ok 33 - missing, unknown, duplicate conflicting and mismatched scheme information fails
+  ---
+  duration_ms: 1.0232
+  type: 'test'
+  ...
+# Subtest: planner rejects a single instruction that cannot fit
+ok 34 - planner rejects a single instruction that cannot fit
+  ---
+  duration_ms: 1.4719
+  type: 'test'
+  ...
+# Subtest: archived transfer matches the recorded Edgenet slot, wire digest and exact settlement
+ok 35 - archived transfer matches the recorded Edgenet slot, wire digest and exact settlement
+  ---
+  duration_ms: 56.1354
+  type: 'test'
+  ...
+# Subtest: modified copies of every receipt stage fail locally before any readback
+ok 36 - modified copies of every receipt stage fail locally before any readback
+  ---
+  duration_ms: 157.5811
+  type: 'test'
+  ...
+# Subtest: mocked readback requests only pinned genesis and finalized history with v2 support
+ok 37 - mocked readback requests only pinned genesis and finalized history with v2 support
+  ---
+  duration_ms: 48.3288
+  type: 'test'
+  ...
+# Subtest: a native asynchronous wallet signs the exact sponsor-approved transfer across JSON boundaries
+ok 38 - a native asynchronous wallet signs the exact sponsor-approved transfer across JSON boundaries
+  ---
+  duration_ms: 42.7863
+  type: 'test'
+  ...
+# Subtest: a connected wallet copies the provider key and returns independent public bytes
+ok 39 - a connected wallet copies the provider key and returns independent public bytes
+  ---
+  duration_ms: 4.4759
+  type: 'test'
+  ...
+# Subtest: test wallet refuses further signing after destruction, previous signatures stay verifiable
+ok 40 - test wallet refuses further signing after destruction, previous signatures stay verifiable
+  ---
+  duration_ms: 23.2514
+  type: 'test'
+  ...
+# Subtest: single transfer validates distinct accounts, blockhash and exact unsigned quantities
+ok 41 - single transfer validates distinct accounts, blockhash and exact unsigned quantities
+  ---
+  duration_ms: 10.4509
+  type: 'test'
+  ...
+# Subtest: inconsistent requests are rejected before invoking the external provider
+ok 42 - inconsistent requests are rejected before invoking the external provider
+  ---
+  duration_ms: 18.2767
+  type: 'test'
+  ...
+# Subtest: wallet cancellation, wrong response type, wrong size and wrong signing context fail closed
+ok 43 - wallet cancellation, wrong response type, wrong size and wrong signing context fail closed
+  ---
+  duration_ms: 21.1361
+  type: 'test'
+  ...
+# Subtest: completed packet validation checks identity, metadata and both signatures
+ok 44 - completed packet validation checks identity, metadata and both signatures
+  ---
+  duration_ms: 15.4816
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 406.6959
