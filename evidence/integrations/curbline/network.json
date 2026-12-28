@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://edgenet.solana.com",
+  "genesis": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+  "agave": "4a6dd2f873daba301e5e67733742a0cde7295a42",
+  "version": {
+    "feature-set": 1495167912,
+    "solana-core": "5.0.0-alpha.2"
+  },
+  "publishedNodes": 8,
+  "rent": 890880,
+  "observedAt": "2026-12-28T03:02:05.493Z"
+}
