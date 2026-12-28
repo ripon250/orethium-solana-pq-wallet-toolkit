@@ -5,6 +5,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import * as kit from '../vendor/kit.mjs';
+import { createPair, profiles } from '../providers/pair.mjs';
+import { prepareDual, signDual, dualFormat, verifyDual, crossCheck } from '../providers/dual.mjs';
 import {
     generateTestWallet,
     inspectSponsoredTransfer,
@@ -116,8 +118,17 @@ async function balances(addresses, minContextSlot = 0) {
 const lookup = (id) =>
     rpc('getTransaction', [id, { ...finalized, encoding: 'base64', maxSupportedTransactionVersion: 2 }]);
 
-function checkSigned(signed, addresses, pending) {
-    inspectSponsoredTransfer(pending);
+export async function checkSigned(signed, addresses, pending) {
+    assert.equal(pending.format, signed.format);
+    const dual = signed.format === dualFormat;
+    if (dual) {
+        await verifyDual(pending, false);
+        await verifyDual(signed, true);
+    } else {
+        inspectSponsoredTransfer(pending);
+        assert.equal(await verifySponsoredTransfer(signed), true);
+    }
+    crossCheck(signed);
     assert.deepEqual([signed.sponsor, signed.sender, signed.recipient], addresses);
     assert.equal(new Set(addresses).size, 3);
     assert.equal(signed.lamports, String(amount));
@@ -138,9 +149,10 @@ function checkSigned(signed, addresses, pending) {
     }
     // Both envelopes were validated independently. The wallet must preserve the
     // sponsor's signature and append only its own typed signature.
-    const prefix =
-        Buffer.from(signed.messageBase64, 'base64').length +
-        kit.getTypedSignatureLength(kit.ED25519_SIGNATURE_SCHEME);
+    const prefix = dual
+        ? signed.wireBytes - 2420
+        : Buffer.from(signed.messageBase64, 'base64').length +
+          kit.getTypedSignatureLength(kit.ED25519_SIGNATURE_SCHEME);
     assert.ok(
         Buffer.from(pending.base64, 'base64')
             .subarray(0, prefix)
@@ -167,7 +179,8 @@ function checkHistory(history, signed, slot, fee) {
     assert.ok(positive(history.meta.computeUnitsConsumed));
 }
 
-export async function runEdgenet({ outDir, confirm } = {}) {
+export async function runEdgenet({ outDir, confirm, profile = 'original' } = {}) {
+    assert.ok(profile === 'original' || profiles.includes(profile), 'Unknown signer profile');
     assert.equal(confirm, 'edgenet-test-only', 'Explicit Edgenet test confirmation required');
     assert.ok(typeof outDir === 'string' && outDir.trim(), 'Supply a new evidence directory');
     mkdirSync(outDir, { recursive: false });
@@ -178,9 +191,11 @@ export async function runEdgenet({ outDir, confirm } = {}) {
         const network = await identifyNetwork();
         save('network', network);
         stage = 'fresh accounts';
-        const payer = await kit.generateKeyPairSigner();
         const recipient = (await kit.generateKeyPairSigner()).address;
-        const wallet = await generateTestWallet();
+        const { payer, wallet } =
+            profile === 'original'
+                ? { payer: await kit.generateKeyPairSigner(), wallet: await generateTestWallet() }
+                : await createPair(profile, recipient, BigInt(amount));
         let signed;
         try {
             const addresses = [payer.address, wallet.address, recipient];
@@ -205,7 +220,7 @@ export async function runEdgenet({ outDir, confirm } = {}) {
             stage = 'external wallet signing';
             const life = (await rpc('getLatestBlockhash', [confirmed])).value;
             assert.ok(positive(life.lastValidBlockHeight));
-            const pending = await prepareSponsoredTransfer({
+            const transfer = {
                 payer,
                 sender: wallet.address,
                 recipient,
@@ -214,14 +229,32 @@ export async function runEdgenet({ outDir, confirm } = {}) {
                     blockhash: life.blockhash,
                     lastValidBlockHeight: BigInt(life.lastValidBlockHeight),
                 },
-            });
+            };
+            const pending =
+                profile === 'dual'
+                    ? await prepareDual(transfer, wallet)
+                    : await prepareSponsoredTransfer(transfer);
             save('pending', pending);
-            signed = await signSponsoredTransfer(pending, wallet);
-            assert.equal(await verifySponsoredTransfer(signed), true);
-            checkSigned(signed, addresses, pending);
+            signed =
+                profile === 'dual'
+                    ? await signDual(pending, wallet)
+                    : await signSponsoredTransfer(pending, wallet);
+            await checkSigned(signed, addresses, pending);
             save('signed', signed);
+            if (profile !== 'original')
+                save('profile', {
+                    profile,
+                    id: signed.id,
+                    node: process.version,
+                    platform: process.platform,
+                    arch: process.arch,
+                });
         } finally {
-            await wallet.destroy();
+            try {
+                await wallet.destroy();
+            } finally {
+                await payer.destroy?.();
+            }
         }
         stage = 'simulation';
         const quote = await rpc('getFeeForMessage', [signed.messageBase64, confirmed]);
@@ -287,8 +320,7 @@ async function inspect(dir, observedAt) {
     assert.ok(before.slot >= checkStatus(funding.finality, 2));
     assert.deepEqual(before.balances, [grant, grant, 0]);
     const signed = load('signed');
-    assert.equal(await verifySponsoredTransfer(signed), true);
-    checkSigned(signed, initial.addresses, load('pending'));
+    await checkSigned(signed, initial.addresses, load('pending'));
     const { id, sponsor, sender, recipient, lamports, estimatedBytes, wireBytes } = signed;
     const attempt = load('attempt');
     assert.equal(attempt.id, id);

@@ -80,7 +80,7 @@ export async function generateTestWallet() {
     });
 }
 
-function build(payer, sender, recipient, lamports, lifetime) {
+export function build(payer, sender, recipient, lamports, lifetime) {
     const participants = [payer.address, sender, recipient];
     requireValue(
         participants.every(validAddress) && !participants.includes(programAddress),
@@ -254,6 +254,7 @@ export async function signSponsoredTransfer(pending, wallet) {
                 Uint8Array.from(message),
                 Uint8Array.from(context),
                 inspectSponsoredTransfer(request),
+                request,
             );
             requireValue(
                 result instanceof Uint8Array && result.length === 2420,
