@@ -1,0 +1,29 @@
+{
+  "id": "40ee215d0ebc881644655c3528e75fffd3abd4808de6ddbc31711b86af56290e",
+  "slot": 2031809,
+  "fee": 10000,
+  "estimatedBytes": 3995,
+  "wireBytes": 3995,
+  "wireSha256": "b12ae998ae8213369b52339da7fa035bcbf77f3e3a70fa8548a5bec50eb73efb",
+  "unitsConsumed": 150,
+  "sponsor": "658SrQURRCj536W1afYQZkzGW7rsddYM1QwZhnx9GMGC",
+  "sender": "8aL2MNYKA2c4gQeTp5hft2SFfEYKgLK2bG83vomgmsh4",
+  "recipient": "FBy8b8tv3nRmDzaDjQEdQbCQt3kezxaQnPM8e3oQoCeb",
+  "lamports": "5000000",
+  "deltas": [
+    -10000,
+    -5000000,
+    5000000
+  ],
+  "endpoint": "https://edgenet.solana.com",
+  "genesis": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+  "agave": "4a6dd2f873daba301e5e67733742a0cde7295a42",
+  "nodeVersion": {
+    "feature-set": 1495167912,
+    "solana-core": "5.0.0-alpha.2"
+  },
+  "version": 2,
+  "simulation": true,
+  "finalized": true,
+  "observedAt": "2026-12-28T03:02:12.618Z"
+}
