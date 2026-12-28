@@ -4,3 +4,6 @@
 *.woff2 binary
 dashboard.html linguist-generated=true
 vendor/* linguist-vendored=true
+providers/curbline/* linguist-vendored=true
+providers/engine.mjs linguist-generated=true
+integration-report.html linguist-generated=true

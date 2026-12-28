@@ -8,3 +8,5 @@ runs/
 *.key
 *.p12
 .DS_Store
+blueshift/target/
+**/__pycache__/

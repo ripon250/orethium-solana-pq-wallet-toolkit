@@ -1,14 +1,30 @@
 # Orethium Post-Quantum Wallet Compatibility Toolkit for Solana
 
-**Experimental v0.1.0** · **Solana Edgenet** · [MIT License](LICENSE) · [@orethium_qt on X](https://x.com/orethium_qt)
+**Experimental 0.1.1-lab.1** · **Solana Edgenet** · [MIT License](LICENSE) · [@orethium_qt on X](https://x.com/orethium_qt)
 
 Orethium helps Solana wallet developers test ML-DSA-44 signing on experimental v2 transactions. Estimate the signed size before requesting approval, compare addresses derived by Kit and Rust, and verify a sponsored transfer using the public transaction bytes.
 
-[Download ZIP](https://github.com/ripon250/orethium-solana-pq-wallet-toolkit/archive/refs/heads/main.zip) · [Integration guide](docs/INTEGRATION.md) · [Test report](docs/TEST-REPORT.md) · [Edgenet receipt](evidence/edgenet/summary.json)
+## Six new Edgenet transfers
+
+[Download the experimental release](https://github.com/ripon250/orethium-solana-pq-wallet-toolkit/releases/tag/v0.1.1-lab.1) · [Read the verification guide](docs/WALLET-INTEGRATIONS.md)
+
+Open **[integration-report.html](integration-report.html)** and select **Verify all signatures**. The standalone report checks the six transfers and their twelve signatures offline. For the detailed receipts, setup and limitations, read [Wallet integrations](docs/WALLET-INTEGRATIONS.md).
+
+Five ML-DSA-44 sender implementations signed transactions with a solders Ed25519 fee payer. The sixth transfer used ML-DSA-44 for both the Curbline fee payer and the PQ402 sender. All six finalized with the exact predicted size. Orethium operated all test accounts. Independent adoption still requires confirmation by external maintainers.
+
+With Node.js 24.21.0, run these read-only checks from the extracted folder. The last command contacts Edgenet.
+
+```sh
+npm test
+node lab.mjs verify-all
+node lab.mjs verify-all --live
+```
+
+The independent [v0.1.0 baseline](https://github.com/ripon250/orethium-solana-pq-wallet-toolkit/releases/tag/v0.1.0) remains available. The original [dashboard](dashboard.html), [integration guide](docs/INTEGRATION.md), [test report](docs/TEST-REPORT.md) and [receipt](evidence/edgenet/summary.json) below cover the earlier single transfer.
 
 ![Gold hexagonal gateway above a violet horizon](web/horizon.png)
 
-## What the recorded test shows
+## What the v0.1.0 baseline shows
 
 | Check | Result |
 | --- | --- |
@@ -74,7 +90,7 @@ On interruption, inspect the output folder and transaction ID before trying agai
 
 ## Scope and provenance
 
-- This is independent experimental software. Orethium is a working name. No mainnet support, third-party wallet certification, audit or endorsement is implied. The sponsor still uses Ed25519. Only the sender in the captured transfer used ML-DSA-44.
+- This is independent experimental software. Orethium is a working name. No mainnet support, third-party wallet certification, audit or endorsement is implied. The baseline capture uses an Ed25519 sponsor and an ML-DSA-44 sender.
 - The wallet adapter is a callback interface. Wallet approval, provider transport, custody and key recovery belong to the integrating wallet. Use disposable test data only. Memory clearing in JavaScript is best effort.
 - The 8,192-byte limit and signing layout apply to the pinned experimental v2 implementation. Size capacity alone does not guarantee validator acceptance. See [Solana's signing overview](https://solana.com/upgrades/post-quantum-transaction-signing) and [SIMD-0759](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md).
 - Runtime dependencies use [Anza Kit at 66fa2db](https://github.com/anza-xyz/kit/commit/66fa2db525945187dfb387bc5df5552ac17c0bf1) and [Noble post-quantum](https://github.com/paulmillr/noble-post-quantum) 0.8.0. [Kit #2290](https://github.com/anza-xyz/kit/pull/2290) implemented the upstream typed-signature sizing fix. The toolkit applies and tests it. The three related PRs are independent of this package.
