@@ -1,0 +1,38 @@
+{
+  "payer": {
+    "address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+    "scheme": 0
+  },
+  "signers": [
+    {
+      "address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+      "scheme": 1
+    },
+    {
+      "address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+      "scheme": 1
+    }
+  ],
+  "instructions": [
+    {
+      "accounts": [
+        {
+          "address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "role": 3
+        }
+      ],
+      "dataBytes": 240,
+      "programAddress": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR"
+    },
+    {
+      "accounts": [
+        {
+          "address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "role": 3
+        }
+      ],
+      "dataBytes": 240,
+      "programAddress": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR"
+    }
+  ]
+}
