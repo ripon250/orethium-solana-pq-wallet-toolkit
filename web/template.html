@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; object-src 'none'">
+<title>Orethium · Post-quantum wallet compatibility for Solana</title>
+<style>/*STYLES*/</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-3-3 2-2a4.5 4.5 0 0 1 6 6l-3 3m-5 5-2 2a4.5 4.5 0 0 1-6-6l3-3"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 20h16M5 16v-5m7 5V3m7 13V7"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6Q4 18 12 22q8-4 8.5-11V5L12 2Z"/><path d="m8 11 3 3 5-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></defs></svg>
+<header><div class="wrap top">
+<div class="brand"><img src="data:image/png;base64,LOGODATA" alt=""><strong>ORETHIUM</strong></div>
+<nav aria-label="Sections">
+<a href="#overview"><svg><use href="#grid"/></svg>Overview</a>
+<a href="#planner"><svg><use href="#stack"/></svg>Size planner</a>
+<a href="#interop"><svg><use href="#link"/></svg>Interoperability</a>
+<a href="#benchmarks"><svg><use href="#bars"/></svg>Benchmarks</a>
+</nav>
+<button id="export" class="outline"><svg><use href="#save"/></svg>Export JSON</button></div></header>
+<main class="wrap">
+<div class="intro"><div class="lead">
+<div class="kicker"><img src="data:image/svg+xml;base64,SOLANAMARK" alt="" width="21" height="18">Solana Edgenet <span>/</span> Experimental v2</div>
+<h1 id="title">Post-quantum <span>Wallet compatibility</span></h1>
+<p id="subtitle"></p>
+<div class="actions">
+<button id="heroVerify" class="primary"><svg><use href="#shield"/></svg><span id="verifyLabel" aria-live="polite">Verify signatures</span></button>
+<a href="#planner">Plan a transaction <svg><use href="#arrow"/></svg></a>
+</div>
+</div><div class="record"><span>Captured in UTC</span><strong id="date"></strong></div></div>
+
+<section id="overview" aria-label="Overview" class="page">
+<div class="cols">
+<article class="card proof">
+<div class="row"><h2>Sponsored transfer</h2><span class="pill"><i></i>Finalized</span></div>
+<div class="qty"><b id="transfer"></b> <span>test SOL</span></div>
+<div class="lineage">
+<div><span>SENDER</span><b>ML-DSA-44</b><small id="sender"></small></div>
+<div class="route"><span>System transfer</span><svg viewBox="0 0 180 18" preserveAspectRatio="none"><path d="M5 9H174m-7-6 7 6-7 6"/><circle cx="5" cy="9" r="3"/></svg></div>
+<div><span>RECIPIENT</span><b>Test account</b><small id="recipient"></small></div></div>
+<div class="values"><div><label>Finalized slot</label><strong id="slot"></strong></div>
+<div><label>Fee in lamports</label><strong id="fee"></strong></div>
+<div><label>Compute units</label><strong id="cu"></strong></div></div>
+<div class="hashrow"><span>Transaction ID</span><button class="copy" id="copyid"><span id="shortid"></span><svg><use href="#copy"/></svg></button></div>
+</article>
+<article class="card meter"><div class="row"><h2>Transaction size</h2><span id="pct" class="soft"></span></div>
+<svg class="arc" viewBox="0 0 330 178" role="img" aria-label="Signed transaction size relative to the v2 limit">
+<defs><linearGradient id="gold"><stop stop-color="#a7631c"/><stop offset=".49" stop-color="#ffda84"/><stop offset="1" stop-color="#ecac43"/></linearGradient></defs>
+<g id="ticks"></g>
+<path d="M34 159a131 131 0 0 1 262 0" pathLength="100" class="track"/>
+<path d="M34 159a131 131 0 0 1 262 0" pathLength="100" class="track measured" id="arcValue"/>
+<text x="165" y="125" text-anchor="middle" id="wire"></text><text x="165" y="149" class="arcdesc" text-anchor="middle">of 8,192 bytes</text></svg>
+<div class="fit"><svg><use href="#tick"/></svg> Estimate matches signed size</div>
+<a class="cardlink" href="#planner">Open size planner <svg><use href="#arrow"/></svg></a></article>
+</div>
+<div class="split">
+<article class="card"><div class="row"><h2>Signature verification</h2><svg class="accent"><use href="#shield"/></svg></div>
+<div id="roles"></div><button class="primary" id="verify">Verify both signatures</button>
+<p class="foot" id="result" role="status">Recheck the stored transaction locally in this browser.</p>
+</article>
+<article class="card"><div class="row"><h2>Compatibility checks</h2><span class="mono">v0.1.0</span></div>
+<div id="checks"></div>
+<a class="cardlink" href="#interop">Inspect address vectors <svg><use href="#arrow"/></svg></a>
+</article></div>
+<details class="card"><summary>Recorded transaction and network details</summary><dl id="details"></dl></details>
+</section>
+<section id="planner" class="page" hidden>
+<div class="cols"><article class="card"><h2>Signature budget</h2>
+<p class="hint">Count each signing address once, including the fee payer. Enter the compiled message length before signatures.</p>
+<div class="form"><label>Message bytes<input id="message" type="number" min="1" max="65535" value="196"></label>
+<label>Ed25519 signers<input id="ed" type="number" min="0" max="255" value="1"></label>
+<label>ML-DSA-44 signers<input id="ml" type="number" min="0" max="255" value="1"></label></div>
+<div class="presets"><button data-set="196,1,1">Edgenet transfer</button><button data-set="659,1,2">Exact limit</button><button data-set="660,1,2">One byte over</button><button data-set="628,1,1">Shared wallet</button></div></article>
+<article class="card" aria-live="polite"><div class="row"><h2>Signed size</h2><span class="pill" id="fit"></span></div><div class="qty" id="estimate"></div>
+<div class="stack"><i></i><i></i><i></i></div><div class="list" id="breakdown"></div><p class="foot" id="room"></p></article>
+</div>
+<article class="card"><h2>Planner boundary tests</h2><p class="hint">One Ed25519 sponsor pays for two instructions. The planner preserves instruction order when it must split the batch.</p>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Wallets</th><th>Payloads</th><th>Combined</th><th>Signed transactions</th></tr></thead><tbody id="boundaries"></tbody></table></div>
+<p class="foot">The calculator checks byte capacity only. Use the SDK planner for actual instructions, account lists and message configuration.</p></article>
+</section>
+<section id="interop" class="page" hidden>
+<article class="card"><div class="row"><h2>Kit and Rust address comparison</h2><span class="pill" id="matches"></span></div>
+<p class="hint">The native Rust Solana implementation in solders and Kit independently derived each address and canonical bump using the same public key. The first case is the published Blueshift vector.</p>
+<input type="search" id="filter" placeholder="Find a public key hash or address" aria-label="Find a public key hash or address">
+<div class="scroll"><table><thead><tr><th>Case</th><th>Derived address</th><th>Public key SHA-256</th><th>Bump</th><th>Result</th></tr></thead><tbody id="vectors"></tbody></table></div>
+<p class="foot">Select a shortened value to copy it. This comparison covers address derivation only. JavaScript generated the public keys.</p></article>
+</section>
+<section id="benchmarks" class="page" hidden>
+<article class="card"><div class="row"><h2>Offline operation times</h2><span id="rounds" class="soft"></span></div>
+<p class="hint">Milliseconds per operation. Shorter bars mean lower latency. The complete wallet handoff includes the signing callback and a verification pass.</p>
+<div class="chart" id="latency"></div><div class="legend"><span>Median</span><span>95th percentile</span></div></article>
+<article class="card"><h2>Benchmark environment</h2><dl id="machine"></dl><p class="foot">The RSS figure is sampled after each round. It includes the Node process and excludes network time. Results vary by device and runtime.</p></article>
+</section>
+<footer><span>Orethium · Independent developer toolkit</span><span>Recorded test data · No mainnet funds · No wallet connection</span></footer>
+</main><div id="toast" role="status" hidden></div>
+<script>/*VERIFY*/</script><script>const report = /*DATA*/; /*SCRIPTS*/</script></body></html>
