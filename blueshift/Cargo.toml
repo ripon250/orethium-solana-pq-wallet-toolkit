@@ -1,0 +1,17 @@
+[package]
+name = "blue-wallet"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+license = "MIT"
+description = "Disposable, single-request Solana Edgenet signing process for the Orethium test harness"
+
+[dependencies]
+hex = "0.4.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+solana-ml-dsa-keypair = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
+
+[profile.release]
+strip = "symbols"
