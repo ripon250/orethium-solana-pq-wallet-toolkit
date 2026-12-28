@@ -1,0 +1,97 @@
+{
+  "status": "pass",
+  "scope": "ML-DSA-44 public key to Solana typed address and canonical bump",
+  "source": "https://github.com/blueshift-gg/solana-sdk/blob/68650ae75301f169e060698457594c9339b1bb4f/ml-dsa-keypair/src/lib.rs#L211-L230",
+  "native": {
+    "implementation": "solders.pubkey.Pubkey.find_program_address",
+    "version": "0.29.0",
+    "matches": 17
+  },
+  "cases": [
+    {
+      "publicKeySha256": "7b23206e4dcccb0e31ebf5983ea3690ef755e204341c8e726e7f8ec177869ca7",
+      "address": "ANs5WiVVQwFjf89gEkMyDbSHCfKm2UznpRjMCkhfaRGz",
+      "bump": 253
+    },
+    {
+      "publicKeySha256": "86ebf33219f91abc610c4d05c91941c3f0b8acf6c3ff1ddbed2c8daecd3a4f4d",
+      "address": "AiCTLegGrnCkKgQ3wpbSdH55UqFGSvqKvuYM47y4bxuo",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "214427884c433516f3a77c8d0ebe06775657d9dc254afa978e604f7b2e6e5041",
+      "address": "2i3ktzx3EWKfV5mtsNbCY3xpPs5m882y5kEwu9jxohz8",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "8a7d2694a80b35d835caed11ed017668ad59039f0cc917fd34de51cdf7e0d4e6",
+      "address": "5qE55ZZFVWGJZLnvtQXiuqHWQJqsg2KypCVu8uL5U141",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "13051becd9bed79f02c417a1f89c8c00a6f002fd3d55bc1bce02443b921729c7",
+      "address": "2gn7vqMTEu8dvWfb9nBCXSAdf8CySQ2xMm6ecekJwPrH",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "67b8806746f0f6649b288a36370fd332309f9e5c9fabfde416acf851a155269e",
+      "address": "9KGHP6CHGhfKTBr8QKhkBwi1ZK4CiUXAeCuAXgaCfNMt",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "fac4c04078c2d83b4faf9ebd8d983c8e2eb49f882e025b4e4b536e897d36923b",
+      "address": "9jog1DRxPvPSNNjPUi89ex5n8EkuEPkVoh45X84BJ2mo",
+      "bump": 254
+    },
+    {
+      "publicKeySha256": "9530fa4175837172d86d0a544d21f24781d092cfdb9efb41c31f20ea140f6245",
+      "address": "BoXuddH7e64W4ofEnemYCW5ojxfdoBUePj7mku7Ygzom",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "a9648a5fbdaec4f1aebf6b2e34b3c4dd3f21e084190f49edae3d756ed3e998fa",
+      "address": "B9qMTzLqrBUBLnmszQQGPmdV6GqefEcSg5bSvSBVvgtR",
+      "bump": 254
+    },
+    {
+      "publicKeySha256": "05bbe5933eeaf4735f1691ed232bcfe01422057b9ac624f3108a9267d32d8d70",
+      "address": "C6CRz2mLJdnmM5FN9gMQmmuN1Nmn3i5Sod7K8tVDbCC5",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "19ca70b2c9f367c5e063fea0c6048db0dca5dc795e9ed6238192a7731135bc7c",
+      "address": "CxnFA9eHEkKzFC2SfQUrA9vJSkZ3p1Z7p3PZkHPuRaVk",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "c98441794a95ec1a29381bc8565dfdd207eed86becbf6a2e809d2ab64a9eb62b",
+      "address": "6nHkobbgzn6yCJcXQqBKNBbaCnU3nzksytaJKhJXPAZJ",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "dbf4e5d534987f71c688ff1dc2b9dda7cfbfa18418cd31906cf6e22fd5bc2d57",
+      "address": "FCsiYuhWUxHS4EqH3iymRCm6hkeA9qt1D9JhxUFA5myJ",
+      "bump": 253
+    },
+    {
+      "publicKeySha256": "caf13081d22c5aaf8b5b9ea584e42b860f012e6a27ef464fc89b0a79fe89744f",
+      "address": "4Gpv7kCZK2UPeWja2PwF2hpQejENAiTgq5Euwm6ek3tZ",
+      "bump": 255
+    },
+    {
+      "publicKeySha256": "714411073c89200f379e45c0efea440c0963bf8e6361b18b9968853101f3bca1",
+      "address": "EQ8u3VASTvAqUsJXErpPwb3gbZwhx1ACc469XRn3d1Zi",
+      "bump": 254
+    },
+    {
+      "publicKeySha256": "50bf12fc1fbd1a6fdbcde9d5d1e96947209c32f14d23fe9d5cf836a2cfb7c0dd",
+      "address": "2oBaLNL7rJS4d4mHXn3sKEii1Z1NXyNFnK1HQwWkTXin",
+      "bump": 252
+    },
+    {
+      "publicKeySha256": "9c33c90885c19398cd0eac883df1636dd323574dfaedc68d93e91fb82a7db0c9",
+      "address": "J751mMRkTqT28tSakw595dbhKZRVfMzSmwoiRUSvdcux",
+      "bump": 254
+    }
+  ]
+}
