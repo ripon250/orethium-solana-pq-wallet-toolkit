@@ -1,0 +1,38 @@
+{
+  "context": {
+    "apiVersion": "5.0.0-alpha.2",
+    "slot": 2031830
+  },
+  "value": {
+    "accounts": null,
+    "err": null,
+    "fee": 10000,
+    "innerInstructions": null,
+    "loadedAccountsDataSize": 213,
+    "loadedAddresses": {
+      "readonly": [],
+      "writable": []
+    },
+    "logs": [
+      "Program 11111111111111111111111111111111 invoke [1]",
+      "Program 11111111111111111111111111111111 success"
+    ],
+    "postBalances": [
+      9990000,
+      5000000,
+      5000000,
+      1
+    ],
+    "postTokenBalances": [],
+    "preBalances": [
+      10000000,
+      10000000,
+      0,
+      1
+    ],
+    "preTokenBalances": [],
+    "replacementBlockhash": null,
+    "returnData": null,
+    "unitsConsumed": 150
+  }
+}
