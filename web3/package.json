@@ -1,0 +1,17 @@
+{
+  "name": "orethium-web3-integration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Web3.js v2 transaction interoperability for Orethium disposable wallet tests",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test adapter.test.mjs"
+  },
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "@solana/web3.js": "4.0.0-experimental-20261223183733"
+  }
+}
